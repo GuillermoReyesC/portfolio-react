@@ -3,15 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@babel/plugin-proposal-nullish-coalescing-operator": "^7.18.6",
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
     "@craco/craco": "^5.9.0",
     "@heroicons/react": "^1.0.1",
     "emailjs": "^4.0.1",
+    "emailjs-com": "^3.2.0",
+    "leaflet": "^1.9.4",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
+    "react-icons": "^5.7.0",
     "react-scripts": "^1.1.5",
-    "react-skillbars": "^2.1.0",
+    "react-skillbars": "^2.2.0",
     "styled-components": "^5.3.6"
   },
+  "homepage": "https://portfolio.ultradesk.cl/",
   "scripts": {
     "start": "craco start",
     "build": "craco build",
@@ -25,7 +31,10 @@
     ]
   },
   "devDependencies": {
+    "@babel/core": "^7.27.1",
+    "@babel/preset-env": "^7.27.2",
     "autoprefixer": "^9.8.6",
+    "babel-loader": "^10.0.0",
     "postcss": "^7.0.36",
     "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.0.2"
   },

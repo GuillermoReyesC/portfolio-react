@@ -1,166 +1,135 @@
 export const projects = [
   {
-    title: "Landing Page Halcon Seguridad",
-    subtitle: "WordPress - primeros pasos en Desarrollo",
+        title: "Viumi - Sitio web del lugar donde trabajo actualmente",
+    subtitle: "Full Stack Developer | Trabajo Actual",
     description:
-      "Proyecto realizado durante practica profesional - desarrollado en FJGlobal Chillan - Maquetacion y diseño realizado en WordPress.",
-    image: "./halcon-seguridad.gif",
-    link: "https://seguridadhalcon.cl",
+      "Pagina web full responsive de servicios web. Desarrollo completo del sitio donde actualmente trabajo como desarrollador Full Stack. Frontend con HTML, JavaScript/jQuery y backend con PHP",
+    image: "",
+        link: "https://viumi.cl",
+    isWebsite: true,
+    category: "website",
+    techs: ["HTML", "JavaScript/jQuery", "PHP", "ASP.NET", "SQL Server"],
   },
   {
-    title: "Landing Page Ingrid Oyarce Propiedades",
-    subtitle: "WordPress - primeros pasos en Desarrollo",
+    title: "Altaderma Clinic",
+    subtitle: "Desarrollo Web",
     description:
-      "Proyecto realizado durante practica profesional. desarrollado en FJGlobal Chillan. Maquetacion y diseño realizado en WordPress.",
-    image: "./ingrid-oyarce.gif",
-    link: "https://ingridoyarcepropiedades.cl",
+      "Sitio web profesional para clínica de dermatología y estética. Diseño moderno, responsivo y optimizado con HTML, JavaScript y PHP.",
+    image: "",
+        link: "https://altadermaclinic.cl",
+    isWebsite: true,
+    category: "website",
+    techs: ["HTML", "CSS3", "JavaScript/jQuery", "PHP"],
   },
   {
-    title: "Landing Page & E-commerce AutoShow",
-      subtitle: "WordPress - primeros pasos en Desarrollo",
-      description:
-        "Proyecto realizado durante practica profesional.  desarrollado en FJGlobal Chillan. Maquetacion y diseño realizado en WordPress.",
-      image: "./autoshow.gif",
-      link: "https://autoshowchillan.cl",
+    title: "Agroferretería Gutiérrez",
+    subtitle: "Laravel + Vue.js + MySQL",
+    description:
+      "Sistema POS (punto de venta) y sitio para agroferretería. Gestión de productos, stock y ventas con Laravel y Vue.js.",
+    image: "",
+    link: "https://agroferreteriagutierrez.cl",
+    isWebsite: true,
+    category: "website",
+    techs: ["Laravel", "Vue.js", "MySQL", "JavaScript"],
   },
   {
-    title: "Giphy App",
-      subtitle: "React & Custom Hooks",
-      description:
-        "Web App React.js usando el API de Giphy. Comunicacion entre componentes, proptypes & custom hooks, pruebas unitarias con Jest.",
-      image: "./giphy-app.gif",
-      link: "https://guillermoreyesc.github.io/react-gifexpertapp/",
+    title: "V. Reyes Psicopedagoga",
+    subtitle: "Desarrollo Web",
+    description:
+      "Sitio web profesional para servicios de psicopedagogía. Diseño cálido, accesible y completamente responsivo con HTML, JavaScript y PHP.",
+    image: "",
+    link: "https://vreyespsicopedagoga.cl",
+    isWebsite: true,
+    category: "website",
+    techs: ["HTML", "CSS3", "JavaScript/jQuery", "PHP", "MySQL"],
   },
   {
-    title: "Tienda online BSALE",
+    title: "Tienda Online",
     subtitle: "Laravel - Javascript (vanilla JS)",
     description:
-      "proyecto de tienda en línea conectada a su API(Backend desarrollado en Laravel), Frontend desarrollado en JavaScript.",
-    image: "./bsale.gif",
+      "Proyecto de tienda en línea conectada a su API (Backend en Laravel), Frontend en JavaScript Vanilla.",
+    image: "",
     link: "https://guillermoreyesc.github.io/bsale-tienda-test/",
+    isWebsite: true,
+    category: "app",
+    techs: ["Laravel", "JavaScript", "API REST", "MySQL"],
   },
   {
-    title: "Country Search app",
+    title: "Country Search App",
     subtitle: "React Apollo Client & GraphQL",
     description:
-      "Buscador de países Desarrollado con React.js, Apollo Client & GraphQL, busquedas en tiempo real. (prueba tecnica)",
-    image: "./country-search.gif",
+      "Buscador de países con React.js, Apollo Client & GraphQL, búsquedas en tiempo real.",
+    image: "",
     link: "https://guillermoreyesc.github.io/kim-dev-chechallenge/",
+    isWebsite: true,
+    category: "app",
+    techs: ["React.js", "GraphQL", "Apollo Client", "CSS3"],
   },
   {
     title: "Journal App",
     subtitle: "React and Firebase",
     description:
-      "Aplicación desarrollada con React.js, Firebase para la autenticacion & Redux. EndPoint de API en Cloudinary para almacenar imagenes. ( los estilos de este proyecto están hechos con Sass)",
-    image: "./journal-App.gif",
+      "App con React.js, Firebase para autenticación & Redux. API en Cloudinary para imágenes. Estilos con Sass.",
+    image: "",
     link: "https://guillermoreyesc.github.io/journal-app/",
+    isWebsite: true,
+    category: "app",
+    techs: ["React.js", "Firebase", "Redux", "Sass", "Cloudinary"],
   },
   {
-    title: "CallCel contact Center Ltda.",
-    subtitle: "React.js - Styled-Components",
+    title: "Giphy App",
+    subtitle: "React & Custom Hooks",
     description:
-      "Landing Page Desarrollado en React.js con Styled-components, full responsive. Proyecto de 'emprendimiento' en el cual estoy desarrollando su sitio web segun los requerimientos de la empresa",
-    image: "../callcel.gif",
-    link: "https://www.callcel.cl",
+      "Web App React.js usando la API de Giphy. Custom hooks y pruebas con Jest.",
+    image: "",
+    link: "https://guillermoreyesc.github.io/react-gifexpertapp/",
+    isWebsite: true,
+    category: "app",
+    techs: ["React.js", "Custom Hooks", "Jest", "API REST"],
   },
-
 ];
 
 export const testimonials = [
   {
     quote:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa quod necessitatibus quidem impedit facilis? Distinctio laboriosam veritatis recusandae minus. Voluptatum accusantium hic laudantium soluta ea sapiente cupiditate officia maiores itaque.",
-      image: "/joseO.jpg",
-      name: "Jose Osses",
-      company: "ionix",
-    },
-    {
-      quote:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa quod necessitatibus quidem impedit facilis? Distinctio laboriosam veritatis recusandae minus. Voluptatum accusantium hic laudantium soluta ea sapiente cupiditate officia maiores itaque.",
-      image: "/giovanniN.jpg",
-      name: "Giovanni Nocceti",
-      company: "Dooble.io",
+      "Guillermo es un profesional comprometido con su trabajo. Su capacidad para resolver problemas técnicos y su dedicación en cada proyecto lo hacen destacar. Fue un placer trabajar con él.",
+    image: "/joseO.jpg",
+    name: "José Osses",
+    company: "Omega.io",
   },
   {
     quote:
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa quod necessitatibus quidem impedit facilis? Distinctio laboriosam veritatis recusandae minus. Voluptatum accusantium hic laudantium soluta ea sapiente cupiditate officia maiores itaque.",
-    image: "/me.jpg",
-    name: "Guillermo reyes",
-    company: "Viumi",
+      "Excelente desarrollador, con gran capacidad de aprendizaje y adaptación a nuevas tecnologías. Su enfoque en el detalle y la calidad del código es admirable.",
+    image: "/giovanniN.jpg",
+    name: "Giovanni Nocceti",
+    company: "Dooble.io",
+  },
+  {
+    quote:
+      "Trabajar con Guillermo fue una experiencia enriquecedora. Siempre dispuesto a ir más allá, con una gran habilidad para transformar ideas en soluciones digitales funcionales y atractivas.",
+    image: "/me_again.jpg",
+    name: "Guillermo Reyes",
+    company: "Ultradesk.cl",
   },
 ];
 
 export const skills = [
-  "JavaScript",
   "C#",
+  "ASP.NET",
+  "JavaScript (ES6+)",
+  ".NET Core",
   "React.js",
-  "Laravel",
   "Vue.js",
-  "Git",
-  "php",
+  "Laravel",
+  "Git / GitHub",
+  "PHP",
+  "SQL Server",
   "MySQL",
-  "SQL",
   "MongoDB",
   "PostgreSQL",
-  "Node.js",
-  "Html/Html5",
-  "css/css3",
-
-
+  "HTML5",
+  "CSS3 / Tailwind",
+  "jQuery",
+  "REST APIs",
+  "ETL (SSIS)",
 ];
-
-export const devSkills = [
-  { type: 'Javascript', level: 57 },
-  { type: 'C#', level: 35 },
-  { type: 'React.js', level: 38 },
-  { type: 'Laravel', level: 50 },
-  { type: 'PHP', level: 45 },
-  { type: 'Vue.js', level: 47 },
-  { type: 'Git', level: 50 },
-  { type: 'MySQL', level: 55 },
-  { type: 'SQL', level: 55 },
-  { type: 'PostgreSQL', level: 20 },
-  { type: 'MongoDB', level: 25 },
-  { type: 'Html/Html5', level: 75 },
-  { type: 'css/css3', level: 75 },
-
-
-
-];
-
-export const colors = {
- bar: "#3498db",
-  title: {
-    text: "#fff",
-    background: "#2980b9"
-  },
-};
-
-
-export const moreColors = {
-  bar: { hue: 0,
-    saturation: 50,
-    level: {
-      minimum: 20,
-      maximum: 100
-    }},
-  title: {
-    text: {
-      hue: {
-        minimum: 30,
-        maximum: 150,
-      },
-      saturation: 50,
-      level: {
-        minimum: 30,
-        maximum: 90,
-      },
-    },
-    background: {
-      hue: 20,
-      saturation: 50,
-      level: 30,
-    },
-    
-  },
-};
