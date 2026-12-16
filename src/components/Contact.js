@@ -193,8 +193,7 @@ function ContactForm() {
             onChange={handleChange}
             required
             placeholder="Tu nombre"
-
-            className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-3 py-2.5 text-white caret-cyan-400 text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none transition-all"
+            className="w-full bg-white border border-gray-700 rounded-lg px-3 py-2.5 text-black text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition-all"
           />
         </div>
         <div>
@@ -206,7 +205,7 @@ function ContactForm() {
             onChange={handleChange}
             required
             placeholder="tu@email.com"
-            className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-3 py-2.5 text-gray-200 text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none transition-all"
+            className="w-full bg-white border border-gray-700 rounded-lg px-3 py-2.5 text-black text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition-all"
           />
         </div>
       </div>
@@ -218,7 +217,7 @@ function ContactForm() {
           value={formData.subject}
           onChange={handleChange}
           required
-          className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-3 py-2.5 text-gray-200 text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none transition-all"
+          className="w-full bg-white border border-gray-700 rounded-lg px-3 py-2.5 text-black text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition-all"
         />
       </div>
       <div>
@@ -230,7 +229,7 @@ function ContactForm() {
           required
           rows={4}
           placeholder="Escribe tu mensaje aquí..."
-          className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-3 py-2.5 text-gray-200 text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none transition-all resize-none"
+          className="w-full bg-white border border-gray-700 rounded-lg px-3 py-2.5 text-black text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition-all resize-none"
         />
       </div>
 
