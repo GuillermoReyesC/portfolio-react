@@ -6,7 +6,7 @@ import React, { useState, useRef, useEffect } from "react";
 //  valida el token de Turnstile con la Secret Key y se despacha el
 //  correo desde no-reply@ultradesk.cl hacia guillermo.a.reyes.c@gmail.com.
 // ------------------------------------------------------------------
-const TURNSTILE_SITE_KEY = "0x4AAAAAAGp2Pfv-FYdmn0MF";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGyVdgJKaRZ2SFud";
 const CONTACT_ENDPOINT = "/api/contact.php";
 
 // Único canal de contacto
