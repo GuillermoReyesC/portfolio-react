@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { projects } from "../data";
-import { FaEye } from "react-icons/fa";
+import { FaEye } from "react-icons/fa/index.js";
 
 const BrowserPreview = ({ link }) => {
   return (

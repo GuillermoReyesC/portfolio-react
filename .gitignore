@@ -21,3 +21,12 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# local logs & tools
+server.log
+server.err.log
+/.continue
+/.scannerwork
+
+# private backend config (Turnstile secret key)
+public/api/turnstile.config.php

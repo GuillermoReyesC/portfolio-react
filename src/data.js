@@ -1,16 +1,5 @@
 export const projects = [
   {
-        title: "Viumi - Sitio web del lugar donde trabajo actualmente",
-    subtitle: "Full Stack Developer | Trabajo Actual",
-    description:
-      "Pagina web full responsive de servicios web. Desarrollo completo del sitio donde actualmente trabajo como desarrollador Full Stack. Frontend con HTML, JavaScript/jQuery y backend con PHP",
-    image: "",
-        link: "https://viumi.cl",
-    isWebsite: true,
-    category: "website",
-    techs: ["HTML", "JavaScript/jQuery", "PHP", "ASP.NET", "SQL Server"],
-  },
-  {
     title: "Altaderma Clinic",
     subtitle: "Desarrollo Web",
     description:
@@ -20,6 +9,17 @@ export const projects = [
     isWebsite: true,
     category: "website",
     techs: ["HTML", "CSS3", "JavaScript/jQuery", "PHP"],
+  },
+  {
+    title: "V. Reyes Psicopedagoga",
+    subtitle: "Desarrollo Web",
+    description:
+      "Sitio web profesional para servicios de psicopedagogía. Diseño cálido, accesible y completamente responsivo con HTML, JavaScript y PHP.",
+    image: "",
+    link: "https://vreyespsicopedagoga.cl",
+    isWebsite: true,
+    category: "website",
+    techs: ["HTML", "CSS3", "JavaScript/jQuery", "PHP", "MySQL"],
   },
   {
     title: "Agroferretería Gutiérrez",
@@ -33,15 +33,15 @@ export const projects = [
     techs: ["Laravel", "Vue.js", "MySQL", "JavaScript"],
   },
   {
-    title: "V. Reyes Psicopedagoga",
-    subtitle: "Desarrollo Web",
+        title: "Viumi - Sitio web del lugar donde trabajo actualmente",
+    subtitle: "Full Stack Developer | Trabajo Actual",
     description:
-      "Sitio web profesional para servicios de psicopedagogía. Diseño cálido, accesible y completamente responsivo con HTML, JavaScript y PHP.",
+      "Pagina web full responsive de servicios web. Desarrollo completo del sitio donde actualmente trabajo como desarrollador Full Stack. Frontend con HTML, JavaScript/jQuery, a partir de diseños en Adobe XD.",
     image: "",
-    link: "https://vreyespsicopedagoga.cl",
+        link: "https://viumi.cl",
     isWebsite: true,
     category: "website",
-    techs: ["HTML", "CSS3", "JavaScript/jQuery", "PHP", "MySQL"],
+    techs: ["HTML", "JavaScript/jQuery", "PHP", "ASP.NET", "SQL Server"],
   },
   {
     title: "Tienda Online",

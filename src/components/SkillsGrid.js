@@ -1,28 +1,26 @@
 import React, { useState, useRef, useEffect } from "react";
 import {
   SiHtml5,
-  SiCss,
+  SiCss3,
   SiJavascript,
   SiReact,
   SiTypescript,
-  SiDotnet,
-  SiPhp,
+  SiDotNet,
   SiLaravel,
-  SiNodedotjs,
+  SiNodeDotJs,
   SiMysql,
   SiMongodb,
   SiPostgresql,
   SiGithub,
-  SiGit,
   SiWordpress,
-} from "react-icons/si";
+} from "react-icons/si/index.js";
 import {
   FaMicrosoft,
   FaCode,
   FaLink,
   FaExchangeAlt,
-} from "react-icons/fa";
-import { DiVisualstudio } from "react-icons/di";
+} from "react-icons/fa/index.js";
+import { DiVisualstudio } from "react-icons/di/index.js";
 
 const skillCategories = [
   {
@@ -36,7 +34,7 @@ const skillCategories = [
         gradient: "from-cyan-500 to-blue-600",
     skills: [
       { name: "HTML5", level: 85, icon: <SiHtml5 className="w-7 h-7 text-orange-500" /> },
-      { name: "CSS3/Tailwind", level: 85, icon: <SiCss className="w-7 h-7 text-blue-500" /> },
+      { name: "CSS3/Tailwind", level: 85, icon: <SiCss3 className="w-7 h-7 text-blue-500" /> },
       { name: "JavaScript", level: 75, icon: <SiJavascript className="w-7 h-7 text-yellow-400" /> },
       { name: "React.js", level: 65, icon: <SiReact className="w-7 h-7 text-cyan-400" /> },
       { name: "TypeScript", level: 40, icon: <SiTypescript className="w-7 h-7 text-blue-400" /> },
@@ -52,11 +50,11 @@ const skillCategories = [
     ),
         gradient: "from-violet-500 to-purple-600",
     skills: [
-      { name: "C#", level: 60, icon: <SiDotnet className="w-7 h-7 text-purple-400" /> },
-      { name: "ASP.NET", level: 55, icon: <SiDotnet className="w-7 h-7 text-violet-400" /> },
-      { name: ".NET Core", level: 50, icon: <SiDotnet className="w-7 h-7 text-slate-300" /> },
+      { name: "C#", level: 60, icon: <SiDotNet className="w-7 h-7 text-purple-400" /> },
+      { name: "ASP.NET", level: 55, icon: <SiDotNet className="w-7 h-7 text-violet-400" /> },
+      { name: ".NET Core", level: 50, icon: <SiDotNet className="w-7 h-7 text-slate-300" /> },
       { name: "PHP / Laravel", level: 55, icon: <SiLaravel className="w-7 h-7 text-red-400" /> },
-      { name: "Node.js", level: 45, icon: <SiNodedotjs className="w-7 h-7 text-green-400" /> },
+      { name: "Node.js", level: 45, icon: <SiNodeDotJs className="w-7 h-7 text-green-400" /> },
     ],
   },
   {
