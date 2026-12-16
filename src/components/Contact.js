@@ -1,71 +1,167 @@
 import React, { useState, useRef, useEffect } from "react";
-import emailjs from "emailjs-com";
 
 // ------------------------------------------------------------------
-//  Configuración EmailJS
-//  El service ya está conectado a guillermo.a.reyes.c@gmail.com,
-//  así que no hace falta pasar el destinatario: lo resuelve el service.
-//  Variables de la plantilla template_ecbtzrr:
-//    {{UserName}}, {{UserEmail}}, {{EmailMessage}}
+//  Configuración de Contacto y Cloudflare Turnstile
+//  El envío se procesa en el servidor (/api/contact.php), donde se
+//  valida el token de Turnstile con la Secret Key y se despacha el
+//  correo desde no-reply@ultradesk.cl hacia guillermo.a.reyes.c@gmail.com.
 // ------------------------------------------------------------------
-const EMAILJS_CONFIG = {
-  serviceId: "service_8brymmz",
-  templateId: "template_ecbtzrr",
-  publicKey: "gPuytQmSQbdCq0ZuY",
-};
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGp2Pfv-FYdmn0MF";
+const CONTACT_ENDPOINT = "/api/contact.php";
 
 // Único canal de contacto
 const CONTACT_EMAIL = "guillermo.a.reyes.c@gmail.com";
 
 function ContactForm() {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    website: "", // Campo honeypot invisible para bots
+  });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+
+  const turnstileContainerRef = useRef(null);
+  const turnstileWidgetIdRef = useRef(null);
+  const formStartedAtRef = useRef(Date.now());
+
+  const isLocalhost =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1");
+
+  useEffect(() => {
+    let cancelled = false;
+    let pollTimer = null;
+
+    function mountTurnstile() {
+      if (
+        cancelled ||
+        !turnstileContainerRef.current ||
+        turnstileWidgetIdRef.current !== null ||
+        !window.turnstile
+      ) {
+        return false;
+      }
+
+      turnstileWidgetIdRef.current = window.turnstile.render(
+        turnstileContainerRef.current,
+        {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "dark",
+          callback: (token) => {
+            setTurnstileToken(token);
+            setError("");
+          },
+          "expired-callback": () => {
+            setTurnstileToken("");
+          },
+          "error-callback": () => {
+            setTurnstileToken("");
+          },
+        }
+      );
+      return true;
+    }
+
+    if (!mountTurnstile()) {
+      pollTimer = setInterval(() => {
+        if (mountTurnstile() && pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }, 250);
+    }
+
+    return () => {
+      cancelled = true;
+      if (pollTimer) clearInterval(pollTimer);
+      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch (err) {
+          // Ignorar errores de limpieza si el widget ya fue desmontado
+        }
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, []);
+
+  function resetTurnstile() {
+    setTurnstileToken("");
+    if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+      try {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      } catch (err) {
+        // Ignorar si no está disponible
+      }
+    }
+  }
 
   function handleChange(e) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   }
 
-  function buildMailto() {
-    const body = `
-      Nombre: ${formData.name}
-      Email: ${formData.email}
-      Asunto: ${formData.subject}
-      Mensaje: ${formData.message}
-    `;
-    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      formData.subject || "Contacto desde Portafolio"
-    )}&body=${encodeURIComponent(body)}`;
-  }
-
   async function handleSubmit(e) {
     e.preventDefault();
-    setSending(true);
     setError("");
 
+    if (!isLocalhost && !turnstileToken) {
+      setError("Completa la verificación de seguridad antes de enviar.");
+      return;
+    }
+
+    setSending(true);
+
     try {
-      // EmailJS: los nombres deben coincidir EXACTO con la plantilla
-      await emailjs.send(
-        EMAILJS_CONFIG.serviceId,
-        EMAILJS_CONFIG.templateId,
-        {
-          UserName: formData.name,
-          UserEmail: formData.email,
-          EmailMessage: formData.message,
-          // Asunto: la plantilla no lo usa, pero se envía por si lo agregas
-          Subject: formData.subject,
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        EMAILJS_CONFIG.publicKey
-      );
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          website: formData.website,
+          formStartedAt: formStartedAtRef.current,
+          cf_turnstile_response: turnstileToken,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data || !data.ok) {
+        throw new Error(
+          (data && data.error) ||
+            "No se pudo enviar el mensaje. Intenta de nuevo o escríbeme directamente."
+        );
+      }
+
       setSent(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
+      formStartedAtRef.current = Date.now();
+      resetTurnstile();
       setTimeout(() => setSent(false), 4000);
     } catch (err) {
       console.error(err);
-      setError("No se pudo enviar. Intenta de nuevo o escríbeme directamente.");
-      // Respaldo si EmailJS falla
-      window.open(buildMailto());
+      setError(
+        err.message ||
+          "No se pudo enviar. Intenta de nuevo o escríbeme directamente."
+      );
+      resetTurnstile();
     } finally {
       setSending(false);
     }
@@ -73,6 +169,20 @@ function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Campo honeypot oculto para atrapar bots automatizados */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website-field">Sitio web</label>
+        <input
+          id="website-field"
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-gray-400 text-xs font-medium mb-1.5">Nombre</label>
@@ -123,6 +233,12 @@ function ContactForm() {
           className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-3 py-2.5 text-gray-200 text-sm placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none transition-all resize-none"
         />
       </div>
+
+      {/* Widget de verificación Cloudflare Turnstile */}
+      <div className="flex justify-center pt-1">
+        <div ref={turnstileContainerRef} />
+      </div>
+
       {error && (
         <p className="text-red-400 text-xs text-center bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
           {error}
@@ -130,7 +246,7 @@ function ContactForm() {
       )}
       <button
         type="submit"
-        disabled={sending}
+        disabled={sending || (!isLocalhost && !turnstileToken)}
         className="w-full py-3 px-6 rounded-lg text-white font-medium text-sm transition-all duration-300 bg-gradient-to-r from-cyan-500 to-blue-600 hover:shadow-lg hover:shadow-cyan-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {sending ? (
